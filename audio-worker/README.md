@@ -88,3 +88,17 @@ Worker www của trang web**):
   (khoảng 2.900 phút/tháng) và dựa vào chuông cho đường nhanh;
   (3) trả phí phút vượt. Mã hiện tại giữ lịch `*/10` như đã chốt,
   thay đổi chỉ là sửa 2 dòng cron trong 2 file workflow.
+
+
+## SB_DUNGVIDEO_GH_20261217 — Giọng VieNeu trình dựng video + TTS
+
+- `dungvideo_recorder.py` thu giọng VieNeu (Hải Đăng, Trúc Ly, Mai Anh,
+  Ngọc Huyền, Minh Đức, Xuân Vĩnh — người lớn miền Bắc, miễn phí) cho
+  hàng chờ trình dựng video `data/giang-day/<uid>/dungvideo-voice-queue.json`
+  và phiếu TTS `voice: "vieneu:<tên giọng>"`, chạy ghép trong
+  `record.yml` (workflow riêng `dungvideo-voice.yml` chưa đẩy qua API
+  được vì app thiếu quyền Workflows). Không dùng máy Mèo 1.
+- Chuông `saobay-audio-bell` ngó hàng chờ mỗi phút và bấm
+  `workflow_dispatch` — cần secret `GH_PAT` còn hạn (token fine-grained
+  chỉ repo này, quyền Actions Read and write). PAT hết hạn thì chỉ còn
+  lịch `*/10` của GitHub (thường bị trễ/bỏ lượt).
