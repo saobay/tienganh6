@@ -1,2 +1,3 @@
 boto3
 vieneu==3.8.5
+tokenizers==0.23.3
