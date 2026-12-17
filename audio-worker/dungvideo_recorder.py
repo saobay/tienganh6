@@ -109,9 +109,9 @@ class Synth:
             except ImportError:
                 # Chay ghep trong record.yml (workflow rieng chua day qua
                 # API duoc): tu cai vieneu chi khi that co viec thu.
-                log('cai vieneu==3.8.5 (lan dau trong luot chay nay)')
+                log('cai vieneu==3.8.5 + tokenizers==0.23.3 (lan dau trong luot chay nay)')
                 subprocess.run([sys.executable, '-m', 'pip', 'install', '-q',
-                                'vieneu==3.8.5'], check=True)
+                                'vieneu==3.8.5', 'tokenizers==0.23.3'], check=True)
                 from vieneu import Vieneu
             self.tts = Vieneu()
         if voice_name not in self.voices:
