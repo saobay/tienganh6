@@ -1305,6 +1305,17 @@ def main():
     except Exception as e:
         log('TTS LOI: %s' % e)
         errs.append('tts: %s' % str(e)[:200])
+    # SB_DUNGVIDEO_GH_20261217: nhanh thu giong VieNeu cho trinh dung
+    # video + phieu TTS giong VieNeu, chay ngay trong record.yml tren
+    # GitHub Actions (workflow rieng dungvideo-voice.yml chua day qua
+    # API duoc vi app thieu quyen Workflows; khi workflow rieng da len
+    # thi go nhanh nay). Khong dung may Mèo 1 nua.
+    try:
+        import dungvideo_recorder
+        dungvideo_recorder.main()
+    except Exception as e:
+        log('DUNGVIDEO LOI: %s' % e)
+        errs.append('dungvideo: %s' % str(e)[:200])
     # Tom tat luot chay -> R2 de kiem tra tu ben ngoai (khong co quyen
     # xem trang Actions cung thay duoc trang thai bo thu).
     try:
