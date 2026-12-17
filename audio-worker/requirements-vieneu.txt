@@ -1,0 +1,2 @@
+boto3
+vieneu==3.8.5
