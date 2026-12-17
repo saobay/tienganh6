@@ -104,7 +104,15 @@ class Synth:
 
     def synth(self, text, voice_name, out_mp3):
         if self.tts is None:
-            from vieneu import Vieneu
+            try:
+                from vieneu import Vieneu
+            except ImportError:
+                # Chay ghep trong record.yml (workflow rieng chua day qua
+                # API duoc): tu cai vieneu chi khi that co viec thu.
+                log('cai vieneu==3.8.5 (lan dau trong luot chay nay)')
+                subprocess.run([sys.executable, '-m', 'pip', 'install', '-q',
+                                'vieneu==3.8.5'], check=True)
+                from vieneu import Vieneu
             self.tts = Vieneu()
         if voice_name not in self.voices:
             self.voices[voice_name] = self.tts.get_preset_voice(voice_name)
