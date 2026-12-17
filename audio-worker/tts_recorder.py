@@ -415,6 +415,8 @@ def main():
         if not isinstance(tk, dict):
             continue
         st = tk.get('status')
+        if str(tk.get('voice') or '').startswith('vieneu:'):
+            continue  # SB_DUNGVIDEO_GH_20261217: phieu giong VieNeu do dungvideo_recorder.py thu
         if st == 'pending':
             tickets.append((str(tk.get('created_at') or ''), k, tk))
         elif st == 'recording':
